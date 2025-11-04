@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://lyo21gteovra"]
+
+[ext_resource type="Script" uid="uid://c2tgpsjab8dhu" path="res://scripts/mob.gd" id="1_bsing"]
+[ext_resource type="PackedScene" uid="uid://co71ryiewj8p7" path="res://assets/models/mob.glb" id="2_d4cuo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_71rcx"]
+size = Vector3(1, 0.49145508, 1.1976318)
+
+[node name="Mob" type="CharacterBody3D"]
+visible = false
+script = ExtResource("1_bsing")
+
+[node name="Pivot" type="Node3D" parent="."]
+visible = false
+
+[node name="mob" parent="Pivot" groups=["mob"] instance=ExtResource("2_d4cuo")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.715491, 0, 0, 0, 1, 0, 0, 0, 2.0990465, 0, 0.25427246, -0.093908764)
+shape = SubResource("BoxShape3D_71rcx")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+transform = Transform3D(0.9942035, 0, 0, 0, 0.9942035, 0, 0, 0, 0.9942035, 0, 0, 0)
+aabb = AABB(-1.3690379, -1, -2.1628494, 2.7380757, 2, 4.325699)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]
